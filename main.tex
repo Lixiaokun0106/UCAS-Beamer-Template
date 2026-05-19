@@ -1,0 +1,254 @@
+\documentclass{beamer}
+%\documentclass[aspectratio=169]{beamer}
+\usepackage{ctex, hyperref}
+\usepackage[T1]{fontenc}
+
+% other packages
+\usepackage{latexsym,amsmath,xcolor,multicol,booktabs,calligra}
+\usepackage{graphicx,pstricks,listings,stackengine}
+
+\author[X. Li]{Xiaokun Li}
+\title{UCAS Beamer Template}
+\subtitle{论文汇报}
+\institute{中国科学院信息工程研究所}
+\date{\today}
+\usepackage[style=gb7714-2015,backend=bibtex]{biblatex}
+\addbibresource{references.bib}
+
+\usepackage{UCAS}
+
+% defs
+\def\cmd#1{\texttt{\color{red}\footnotesize $\backslash$#1}}
+\def\env#1{\texttt{\color{blue}\footnotesize #1}}
+\definecolor{deepblue}{rgb}{0,0,0.5}
+\definecolor{deepred}{rgb}{0.6,0,0}
+\definecolor{deepgreen}{rgb}{0,0.5,0}
+\definecolor{halfgray}{gray}{0.55}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\bfseries\color{deepblue},
+    emphstyle=\ttfamily\color{deepred},    % Custom highlighting style
+    stringstyle=\color{deepgreen},
+    numbers=left,
+    numberstyle=\small\color{halfgray},
+    rulesepcolor=\color{red!20!green!20!blue!20},
+    frame=shadowbox,
+}
+
+
+\begin{document}
+
+\kaishu
+
+%-------------------------------------------
+% Title Page
+%-------------------------------------------
+\titlegraphic{\includegraphics[width=0.3\linewidth]{pic/title.png}}
+\begin{frame}
+    \titlepage
+\end{frame}
+
+
+%-------------------------------------------
+% Information of Paper
+%-------------------------------------------
+{
+\usebackgroundtemplate{%
+    \includegraphics[width=\paperwidth,height=\paperheight]{pic/background.png}%
+}
+\begin{frame}{基本信息}
+  \begin{itemize}
+    \item 论文标题：XXX
+    \item 作者：XXX
+    \item 发表会议/期刊：XXX
+    \item 发表时间：XXX
+  \end{itemize}
+\end{frame}
+
+}
+
+
+%-------------------------------------------
+% Table of Contents
+%-------------------------------------------
+
+
+\begin{frame}
+    \tableofcontents[
+    sectionstyle=show,
+    subsectionstyle=show/shaded/hide,
+    subsubsectionstyle=show/shaded/hide
+    ]
+\end{frame}
+
+
+
+
+
+%-------------------------------------------
+% Background
+%-------------------------------------------
+\section{背景知识} % 移到这里是为了让目录正常显示
+\begin{frame}{背景知识}
+  \begin{itemize}
+    \item 介绍研究领域的发展现状
+    \item 说明相关基础理论
+    \item 给出关键技术背景
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{相关工作}
+  当前已有大量研究工作，例如：
+
+  \begin{itemize}
+    \item 文献 \cite{ref1}
+    \item 文献 \cite{ref2}
+  \end{itemize}
+\end{frame}
+
+
+
+%-------------------------------------------
+% Motivation
+%-------------------------------------------
+\section{研究动机}
+
+\begin{frame}{研究动机}
+  \begin{itemize}
+    \item 现有方法存在的问题
+    \item 当前研究中的挑战
+    \item 本文工作的意义
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{问题分析}
+  \begin{block}{核心问题}
+    当前方法在复杂场景下存在性能下降的问题。
+  \end{block}
+
+  \begin{alertblock}{研究目标}
+    提出一种更加高效且鲁棒的方法。
+  \end{alertblock}
+\end{frame}
+
+
+
+
+
+%-------------------------------------------
+% Method
+%-------------------------------------------
+\section{研究方法}
+
+\begin{frame}{研究方法}
+  \begin{itemize}
+    \item 总体框架设计
+    \item 模型结构
+    \item 算法流程
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{算法框架}
+  \begin{figure}[htpb]
+    \begin{center}
+      \includegraphics[width=0.75\linewidth]{method.png}
+    \end{center}
+    \caption{整体方法框架}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{关键公式}
+  \begin{equation}
+    L = \sum_{i=1}^{N}(y_i - \hat{y}_i)^2
+  \end{equation}
+\end{frame}
+
+
+
+
+
+%-------------------------------------------
+% Experiments
+%-------------------------------------------
+
+\section{实验分析}
+
+\begin{frame}{实验设置}
+  \begin{itemize}
+    \item 数据集介绍
+    \item 实验参数配置
+    \item 对比方法说明
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{实验结果}
+  \begin{table}[htbp]
+    \centering
+    \caption{实验结果对比}
+    \begin{tabular}{cccc}
+      \toprule
+      方法 & Accuracy & Precision & Recall \\
+      \midrule
+      Baseline & 85.2 & 84.7 & 83.9 \\
+      Ours & 91.5 & 90.8 & 92.1 \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+\end{frame}
+
+\begin{frame}{结果分析}
+  \begin{itemize}
+    \item 本文方法在多个指标上优于基线方法
+    \item 模型具有更好的泛化能力
+    \item 验证了方法的有效性
+  \end{itemize}
+\end{frame}
+
+
+
+
+
+%-------------------------------------------
+% Summary
+%-------------------------------------------
+\section{论文总结}
+
+\begin{frame}{论文总结}
+  \begin{itemize}
+    \item 完成了XXX任务
+    \item 提出了XXX方法
+    \item 在实验中取得了良好效果
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{未来工作}
+  \begin{itemize}
+    \item 优化模型复杂度
+    \item 提升推理速度
+    \item 扩展到更多应用场景
+  \end{itemize}
+\end{frame}
+
+
+%-------------------------------------------
+% References
+%-------------------------------------------
+\begin{frame}[allowframebreaks]{参考文献}
+  \printbibliography
+\end{frame}
+
+
+
+%-------------------------------------------
+% Thanks
+%-------------------------------------------
+\begin{frame}
+\begin{center}
+	{\Huge Thanks!}
+\end{center}
+\end{frame}
+
+
+
+\end{document}
